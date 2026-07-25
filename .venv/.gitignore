@@ -1,0 +1,17 @@
+# Virtual Environment
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment variables
+.env
+AI-Service/.env
+
+# VS Code
+.vscode/
+
+# Training datasets (optional)
+Dataset/
+*.csv

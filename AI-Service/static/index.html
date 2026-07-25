@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Farm AI Hub</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+</head>
+
+<body>
+    <div class="page-shell">
+        <div class="hero-panel">
+            <div class="brand">
+                <span class="brand-mark">🌾</span>
+                <div>
+                    <h1>Farm AI Hub</h1>
+                    <p>Crop advice, fertilizer guidance, and soil health with live weather context.</p>
+                    <div class="feature-row">
+                        <span class="feature-pill">🌦️ Weather-aware</span>
+                        <span class="feature-pill">🧠 Smart advisory</span>
+                        <span class="feature-pill">⚡ Instant action plan</span>
+                    </div>
+                </div>
+            </div>
+            <div id="auth-section" class="card auth-card">
+                <div class="tab-row">
+                    <button id="tab-login" class="tab-button active">Login</button>
+                    <button id="tab-signup" class="tab-button">Sign Up</button>
+                </div>
+
+                <form id="login-form" class="auth-form active">
+                    <h2>Welcome back</h2>
+                    <label>Email</label>
+                    <input type="email" id="login-email" placeholder="user@example.com" required />
+                    <label>Password</label>
+                    <input type="password" id="login-password" placeholder="Enter your password" required />
+                    <button class="action-button" type="submit">Sign In</button>
+                    <p class="hint">New here? <button type="button" id="switch-signup" class="link-button">Create
+                            account</button></p>
+                </form>
+
+                <form id="signup-form" class="auth-form">
+                    <h2>Create account</h2>
+                    <label>Username</label>
+                    <input type="text" id="signup-username" placeholder="Farm name" required />
+                    <label>Email</label>
+                    <input type="email" id="signup-email" placeholder="user@example.com" required />
+                    <label>Password</label>
+                    <input type="password" id="signup-password" placeholder="Strong password" required />
+                    <button class="action-button" type="submit">Create Account</button>
+                    <p class="hint">Already have an account? <button type="button" id="switch-login"
+                            class="link-button">Sign in</button></p>
+                </form>
+            </div>
+
+            <div id="message-box" class="message-box hidden"></div>
+        </div>
+
+        <div id="dashboard" class="dashboard hidden">
+            <div class="dashboard-header">
+                <div>
+                    <p class="welcome-label">Welcome, <span id="user-name">Farmer</span></p>
+                    <p class="subtitle">Choose the farm task you want and let live weather guide your inputs.</p>
+                    <div class="dashboard-highlights">
+                        <div class="highlight-pill">Live weather autofill</div>
+                        <div class="highlight-pill">One-click advisory report</div>
+                        <div class="highlight-pill">Practical next steps</div>
+                    </div>
+                </div>
+                <button id="logout-button" class="secondary-button">Logout</button>
+            </div>
+
+            <div class="card toolbar-card">
+                <div class="toolbar-top">
+                    <div>
+                        <p class="eyebrow">Live farm context</p>
+                        <h2>Weather-driven guidance</h2>
+                        <p class="toolbar-copy">Enter a location to fetch current weather and autofill temperature,
+                            humidity, and rainfall for your full advisory report.</p>
+                    </div>
+                </div>
+
+                <div class="weather-grid">
+                    <div class="weather-input-card">
+                        <label for="location-input">Location</label>
+                        <div class="input-row">
+                            <input id="location-input" type="text" placeholder="e.g. Delhi, India" />
+                            <button id="weather-button" class="action-button compact-button" type="button">Use
+                                Weather</button>
+                        </div>
+                        <p class="helper-text">We use OpenWeatherMap to update the climate values in your selected form.
+                        </p>
+                    </div>
+                    <div id="weather-summary" class="weather-summary">
+                        <p class="helper-text">No location loaded yet. Search for a city to begin.</p>
+                    </div>
+                </div>
+            </div>
+
+            <section class="card full-report-card">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Smart Farm Recommendation</h2>
+                        <p>Enter your field values once and receive a detailed crop, fertilizer, soil, and action plan.
+                        </p>
+                    </div>
+                    <span class="panel-chip">AI advisory</span>
+                </div>
+                <form id="full-report-form" class="prediction-form">
+                    <div class="field-group"><label for="report-N">Nitrogen (N)</label><input id="report-N"
+                            type="number" placeholder="Enter value" required /></div>
+                    <div class="field-group"><label for="report-P">Phosphorus (P)</label><input id="report-P"
+                            type="number" placeholder="Enter value" required /></div>
+                    <div class="field-group"><label for="report-K">Potassium (K)</label><input id="report-K"
+                            type="number" placeholder="Enter value" required /></div>
+                    <div class="field-group"><label for="report-ph">pH level</label><input id="report-ph" type="number"
+                            step="0.1" placeholder="Enter value" required /></div>
+                    <div class="field-group"><label for="report-temp">Temperature (°C)</label><input id="report-temp"
+                            type="number" placeholder="Auto-filled" required /></div>
+                    <div class="field-group"><label for="report-humidity">Humidity (%)</label><input
+                            id="report-humidity" type="number" placeholder="Auto-filled" required /></div>
+                    <div class="field-group"><label for="report-rainfall">Rainfall (mm)</label><input
+                            id="report-rainfall" type="number" placeholder="Auto-filled" required /></div>
+                    <button class="action-button" type="submit">Generate Recommendation</button>
+                </form>
+                <div id="full-report-result" class="result-box"></div>
+            </section>
+        </div>
+    </div>
+    <script src="/static/app.js" defer></script>
+</body>
+
+</html>

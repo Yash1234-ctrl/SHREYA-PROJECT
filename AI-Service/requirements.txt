@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+pandas
+scikit-learn
+xgboost
+joblib
+pymongo
+passlib[bcrypt]
+python-dotenv
+email-validator
